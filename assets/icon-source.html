@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<svg id="i" width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="78%" r="70%">
+      <stop offset="0" stop-color="hsl(108,55%,32%)" stop-opacity="0.75"/>
+      <stop offset="0.6" stop-color="hsl(138,45%,16%)" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0a0b10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="m"><rect width="1024" height="1024" fill="url(#fade)"/></mask>
+    <filter id="soft" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="#0a0b10"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <g mask="url(#m)" id="strings"></g>
+  <circle cx="512" cy="600" r="150" fill="none" stroke="hsl(108,85%,72%)" stroke-opacity="0.55" stroke-width="6"/>
+  <circle cx="512" cy="600" r="230" fill="none" stroke="hsl(138,85%,70%)" stroke-opacity="0.22" stroke-width="4"/>
+  <circle cx="512" cy="600" r="60" fill="hsl(108,90%,75%)" fill-opacity="0.6" filter="url(#soft)"/>
+  <circle cx="512" cy="600" r="22" fill="#fffaf0"/>
+</svg>
+<script>
+const hues=[48,78,108,138,168]; const g=document.getElementById('strings');
+const xs=[262,387,512,637,762];
+xs.forEach((x,i)=>{const h=hues[i];
+ g.insertAdjacentHTML('beforeend',`<rect x="${x-46}" y="210" width="92" height="604" rx="46" fill="hsl(${h},70%,58%)" fill-opacity="0.16"/>`+
+ `<rect x="${x-5}" y="210" width="10" height="604" rx="5" fill="hsl(${h},85%,72%)" fill-opacity="0.9"/>`);});
+</script></body></html>
